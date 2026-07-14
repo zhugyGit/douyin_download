@@ -1,6 +1,6 @@
 # Douyin Download Extension
 
-这是一个用于二次开发 Chrome 扩展的本地工程骨架，当前已经把原扩展的 `options` 页面按 1:1 资源结构接入到工程里。
+这是一个用于 Chrome 扩展的本地工程骨架，用于下载抖音视频和封面的插件
 
 ## 技术栈
 
@@ -37,8 +37,108 @@ npm run build
 
 默认的扩展设置页现在会打开原扩展样式的 `options.html`。如果你想继续看我们自己的 React 调试页，可以直接访问扩展内的 `dev-options.html`。
 
-## 当前默认约定
+## 使用教程
 
-- 当前工程里的 `options` 页使用的是从本机已安装扩展 `2.0.9_0` 提取出来的原始前端资源。
-- 这是“静态资源级别”的 1:1 接入，优先保证页面结构、交互和文案完全一致。
-- 下一步如果你要继续做可维护化改造，我可以再把这套压缩后的前端逐块还原成源码结构。
+### 1. 安装插件
+
+1. 下载或克隆本项目到本地
+2. 在项目根目录执行：
+
+```bash
+npm install
+npm run build
+```
+
+3. 打开 Chrome 浏览器，进入扩展管理页：`chrome://extensions/`
+4. 打开右上角的`开发者模式`
+5. 点击`加载已解压的扩展程序`
+6. 选择本项目构建后的 `dist/` 目录
+
+![安装插件截图占位](./images/tutorial-install-extension.png)
+
+图片说明：
+展示 Chrome 扩展管理页，包含“开发者模式”开关和“加载已解压的扩展程序”按钮，最好能看到选择 `dist/` 目录这一步。
+
+### 2. 打开抖音视频页面
+
+1. 进入抖音网站
+2. 打开你要下载的视频详情页，或停留在当前正在播放的视频页面
+3. 确认页面已经正常播放视频
+
+![打开抖音视频页截图占位](./images/tutorial-open-douyin-video.png)
+
+图片说明：
+展示一个正在播放的抖音视频页面，建议能看到视频标题区域，方便用户理解“当前视频名称”来自哪里。
+
+### 3. 点击插件图标打开面板
+
+1. 点击浏览器右上角扩展图标
+2. 打开本插件弹窗面板
+3. 面板中会显示：
+   - `抖音下载工具` 标题
+   - 当前视频名称
+   - `下载` 按钮
+   - `下载封面图` 复选框
+   - `QQ交流群`
+   - `配置` 按钮
+
+![插件面板截图占位](./images/tutorial-open-popup.png)
+
+图片说明：
+展示插件弹窗完整界面，重点把“当前视频名称”“下载按钮”“下载封面图复选框”“配置按钮”拍清楚。
+
+### 4. 下载视频
+
+1. 确认面板中显示的是当前想下载的视频名称
+2. 如果你还想一起下载封面图，勾选`下载封面图`
+3. 点击`下载`
+4. 等待浏览器开始下载文件
+
+默认情况下：
+- 视频会按当前下载规则命名
+- 如果勾选了`下载封面图`，会额外下载一张同名封面图片
+
+![下载操作截图占位](./images/tutorial-click-download.png)
+
+图片说明：
+展示点击下载前的面板状态，最好勾选一次“下载封面图”，让用户知道这个选项怎么用。
+
+### 5. 修改下载设置
+
+1. 在插件面板中点击`配置`
+2. 进入配置页面后，可调整原有下载规则
+3. 保存后，再次下载会按新的配置生效
+
+![配置页面截图占位](./images/tutorial-options-page.png)
+
+图片说明：
+展示配置页面的主要设置区域，建议把文件名规则、下载目录或你认为最关键的配置项展示出来。
+
+### 6. 常见说明
+
+- 如果弹窗里提示当前页面不是抖音视频页，请先切换到抖音页面后再使用
+- 如果切换了视频，建议等待弹窗中的视频名称刷新后再点击下载
+- 如果下载失败，可刷新页面后重试一次
+- 配置页中的设置会影响后续下载的文件名和下载行为
+
+## 赞赏
+
+<div>开发维护不易，请我喝杯咖啡☕️吧~</div>
+
+| 支付宝                             | 微信                                 |
+| ---------------------------------- | ------------------------------------ |
+| ![支付宝扫码](./images/alipay.jpg) | ![微信扫码](./images/appreciate.jpg) |
+
+## 关注
+
+微信公众号搜索 **AI开发提效实验室**，或扫码，接收更新推送、学习更多使用技巧：
+
+![微信公众号](./images/wechatCode.jpg)
+
+## QQ 交流群
+
+[进入QQ技术交流群](https://qun.qq.com/universal-share/share?ac=1&authKey=vsmY81UvlgA8Z/ykqfcmdtPHm6rsIUmnjQGjkXJALctjkfzmCJjLI2UI0EKAJF1p&busi_data=eyJncm91cENvZGUiOiI2ODA2NjE0ODciLCJ0b2tlbiI6IkdKNUJjVkFhRmw3N2Jhb2orMVNuZllLajNzSmJscmJ0OGVPRmNUQjF2aGxsRVMvUmpJUGlxL3ZweXNRMytvTDIiLCJ1aW4iOiI2NzM3NDkxMDIifQ==&data=SGCdcfbk7LzjXPWQi35id4sty5gqY96KL8QGn4VMN4cHPYPugQw4skZpUrNiSBJnv5vXZT_U9p-w0YwoZozrvQ&svctype=4&tempid=h5_group_info) 与技术爱好者一起讨论前沿技术
+
+## License
+
+MIT License. See [LICENSE](/douyin_download/LICENSE).
