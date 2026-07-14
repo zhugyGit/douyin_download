@@ -26,44 +26,6 @@ npm install
 npm run dev
 ```
 
-或构建正式包：
-
-```bash
-npm install
-npm run build
-```
-
-如果你要生成可分发的发布包：
-
-```bash
-npm install
-npm run package
-```
-
-执行后会在 `release/` 目录生成：
-
-- `douyin-download-vX.Y.Z-dist.zip`
-
-然后在 Chrome 的扩展管理页打开“开发者模式”，加载 `dist/` 目录。
-
-默认的扩展设置页现在会打开原扩展样式的 `options.html`。如果你想继续看我们自己的 React 调试页，可以直接访问扩展内的 `dev-options.html`。
-
-## 非商店分发
-
-当前项目默认采用非商店分发方式，不依赖 Chrome Web Store。
-
-### 给用户发布
-
-推荐使用 GitHub Releases 发布版本：
-
-1. 更新版本号
-2. 推送代码到 GitHub
-3. 创建 `vX.Y.Z` 形式的标签
-4. GitHub Actions 会自动：
-   - 构建扩展
-   - 打包 `dist.zip`
-   - 创建 Release 并上传附件
-
 ### 用户安装方式
 
 1. 从 GitHub Releases 下载 `douyin-download-vX.Y.Z-dist.zip`
@@ -86,23 +48,33 @@ npm run package
 
 ### 1. 安装插件
 
+1. 获取安装包
+
+请选择以下任意一种方式：
+
+### 方式一：直接下载安装包（推荐）
+
+- 前往 [Releases](https://github.com/zhugyGit/douyin_download/releases)
+- 下载最新版本的安装包
+- 解压后按下方“安装插件”步骤加载使用
+
+### 方式二：本地构建安装包
+
+```bash
 1. 下载或克隆本项目到本地
 2. 在项目根目录执行：
 
-```bash
 npm install
 npm run build
+
 ```
 
-3. 打开 Chrome 浏览器，进入扩展管理页：`chrome://extensions/`
-4. 打开右上角的`开发者模式`
-5. 点击`加载已解压的扩展程序`
-6. 选择本项目构建后的 `dist/` 目录
+2. 打开 Chrome 浏览器，进入扩展管理页：`chrome://extensions/`
+3. 打开右上角的`开发者模式`
+4. 点击`加载已解压的扩展程序`
+5. 选择本项目构建后的 `dist/` 目录
 
-![安装插件截图占位](./images/tutorial-install-extension.png)
-
-图片说明：
-展示 Chrome 扩展管理页，包含“开发者模式”开关和“加载已解压的扩展程序”按钮，最好能看到选择 `dist/` 目录这一步。
+![安装插件截图占位](./images/t1.png)
 
 ### 2. 打开抖音视频页面
 
@@ -110,10 +82,7 @@ npm run build
 2. 打开你要下载的视频详情页，或停留在当前正在播放的视频页面
 3. 确认页面已经正常播放视频
 
-![打开抖音视频页截图占位](./images/tutorial-open-douyin-video.png)
-
-图片说明：
-展示一个正在播放的抖音视频页面，建议能看到视频标题区域，方便用户理解“当前视频名称”来自哪里。
+![打开抖音视频页截图占位](./images/t2.png)
 
 ### 3. 点击插件图标打开面板
 
@@ -127,10 +96,7 @@ npm run build
    - `QQ交流群`
    - `配置` 按钮
 
-![插件面板截图占位](./images/tutorial-open-popup.png)
-
-图片说明：
-展示插件弹窗完整界面，重点把“当前视频名称”“下载按钮”“下载封面图复选框”“配置按钮”拍清楚。
+![插件面板截图占位](./images/t3.png)
 
 ### 4. 下载视频
 
@@ -140,13 +106,11 @@ npm run build
 4. 等待浏览器开始下载文件
 
 默认情况下：
+
 - 视频会按当前下载规则命名
 - 如果勾选了`下载封面图`，会额外下载一张同名封面图片
 
-![下载操作截图占位](./images/tutorial-click-download.png)
-
-图片说明：
-展示点击下载前的面板状态，最好勾选一次“下载封面图”，让用户知道这个选项怎么用。
+![下载操作截图占位](./images/t4.png)
 
 ### 5. 修改下载设置
 
@@ -154,10 +118,7 @@ npm run build
 2. 进入配置页面后，可调整原有下载规则
 3. 保存后，再次下载会按新的配置生效
 
-![配置页面截图占位](./images/tutorial-options-page.png)
-
-图片说明：
-展示配置页面的主要设置区域，建议把文件名规则、下载目录或你认为最关键的配置项展示出来。
+![配置页面截图占位](./images/t5.png)
 
 ### 6. 常见说明
 
