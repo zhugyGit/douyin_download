@@ -1,0 +1,40 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="iconBg" x1="18" y1="14" x2="107" y2="114" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1F2937"/>
+      <stop offset="1" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="iconAccent" x1="64" y1="32" x2="64" y2="96" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFB469"/>
+      <stop offset="1" stop-color="#FF7A18"/>
+    </linearGradient>
+    <filter id="softGlow" x="18" y="18" width="92" height="92" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+
+  <rect x="8" y="8" width="112" height="112" rx="30" fill="url(#iconBg)"/>
+  <rect x="9.5" y="9.5" width="109" height="109" rx="28.5" stroke="white" stroke-opacity="0.10" stroke-width="3"/>
+
+  <circle cx="64" cy="64" r="31" fill="#0B1220"/>
+  <circle cx="64" cy="64" r="31" fill="url(#iconAccent)" fill-opacity="0.10"/>
+
+  <path
+    d="M48.8 41.6C46.9 40.42 44.5 41.79 44.5 44.03V58.23C44.5 60.47 46.9 61.84 48.8 60.66L60.56 53.56C62.42 52.43 62.42 49.77 60.56 48.64L48.8 41.6Z"
+    fill="white"
+    fill-opacity="0.96"
+  />
+
+  <g filter="url(#softGlow)">
+    <path
+      d="M76.4 36.5V63.6H81.88C85.03 63.6 86.65 67.38 84.41 69.59L66.34 87.33C65.04 88.61 62.96 88.61 61.66 87.33L43.59 69.59C41.35 67.38 42.97 63.6 46.12 63.6H51.6V57.5H59.2V67.16C59.2 68.38 58.21 69.36 56.99 69.36H55.27L64 77.93L72.73 69.36H71.01C69.79 69.36 68.8 68.38 68.8 67.16V36.5C68.8 35.28 69.79 34.3 71.01 34.3H74.19C75.41 34.3 76.4 35.28 76.4 36.5Z"
+      fill="url(#iconAccent)"
+    />
+  </g>
+
+  <path
+    d="M37 92.2C37 89.99 38.79 88.2 41 88.2H87C89.21 88.2 91 89.99 91 92.2C91 94.41 89.21 96.2 87 96.2H41C38.79 96.2 37 94.41 37 92.2Z"
+    fill="white"
+    fill-opacity="0.94"
+  />
+</svg>

@@ -1,0 +1,44 @@
+.douyin-video-downloader-snackbar-area {
+  position: fixed;
+  top: 150px;
+  right: 80px;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.douyin-video-downloader-snackbar {
+  max-width: 400px;
+  margin: 4px 0;
+  padding: 10px;
+  border-radius: 4px;
+  animation: slideInFromRight 0.1s ease-out forwards;
+}
+
+.douyin-video-downloader-snackbar-info {
+  color: #fff;
+  background-color: #909399;
+}
+
+.douyin-video-downloader-snackbar-success {
+  color: #fff;
+  background-color: #67c23a;
+}
+
+.douyin-video-downloader-snackbar-error {
+  color: #fff;
+  background-color: #f56c6c;
+}
+
+@keyframes slideInFromRight {
+  0% {
+    transform: translateX(100%);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
