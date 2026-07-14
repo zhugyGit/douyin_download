@@ -133,7 +133,7 @@ npm run build
 
 | 支付宝                             | 微信                                 |
 | ---------------------------------- | ------------------------------------ |
-| ![支付宝扫码](./images/alipay.jpg) | ![微信扫码](./images/appreciate.jpg) |
+| ![支付宝扫码](./images/alipay.JPG) | ![微信扫码](./images/appreciate.JPG) |
 
 ## 关注
 
