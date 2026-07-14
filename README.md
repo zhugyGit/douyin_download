@@ -33,9 +33,54 @@ npm install
 npm run build
 ```
 
+如果你要生成可分发的发布包：
+
+```bash
+npm install
+npm run package
+```
+
+执行后会在 `release/` 目录生成：
+
+- `douyin-download-vX.Y.Z-dist.zip`
+
 然后在 Chrome 的扩展管理页打开“开发者模式”，加载 `dist/` 目录。
 
 默认的扩展设置页现在会打开原扩展样式的 `options.html`。如果你想继续看我们自己的 React 调试页，可以直接访问扩展内的 `dev-options.html`。
+
+## 非商店分发
+
+当前项目默认采用非商店分发方式，不依赖 Chrome Web Store。
+
+### 给用户发布
+
+推荐使用 GitHub Releases 发布版本：
+
+1. 更新版本号
+2. 推送代码到 GitHub
+3. 创建 `vX.Y.Z` 形式的标签
+4. GitHub Actions 会自动：
+   - 构建扩展
+   - 打包 `dist.zip`
+   - 创建 Release 并上传附件
+
+### 用户安装方式
+
+1. 从 GitHub Releases 下载 `douyin-download-vX.Y.Z-dist.zip`
+2. 解压压缩包
+3. 打开 Chrome 扩展管理页：`chrome://extensions/`
+4. 打开右上角的`开发者模式`
+5. 点击`加载已解压的扩展程序`
+6. 选择解压后的扩展目录
+
+### 自动化工作流
+
+项目内已经包含两套 GitHub Actions：
+
+- `.github/workflows/ci.yml`
+  用于每次提交自动构建和生成发布产物
+- `.github/workflows/release.yml`
+  用于在推送 `v*` 标签时自动创建 GitHub Release
 
 ## 使用教程
 
